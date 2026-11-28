@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 760" width="640" height="760" fill="none">
+  <defs>
+    <!-- Studio rim & key lighting gradients -->
+    <radialGradient id="headLight" cx="58%" cy="38%" r="55%">
+      <stop offset="0%" stop-color="#3c3a36" />
+      <stop offset="55%" stop-color="#21201e" />
+      <stop offset="100%" stop-color="#121212" />
+    </radialGradient>
+    <linearGradient id="shirtGrad" x1="20%" y1="0%" x2="80%" y2="100%">
+      <stop offset="0%" stop-color="#1c1c1e" />
+      <stop offset="50%" stop-color="#131315" />
+      <stop offset="100%" stop-color="#0b0b0c" />
+    </linearGradient>
+    <linearGradient id="rimWarm" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#efe4ce" stop-opacity="0.55" />
+      <stop offset="50%" stop-color="#00d4ff" stop-opacity="0.35" />
+      <stop offset="100%" stop-color="#efe4ce" stop-opacity="0" />
+    </linearGradient>
+    <linearGradient id="neckShadow" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="#151413" />
+      <stop offset="100%" stop-color="#272522" />
+    </linearGradient>
+  </defs>
+
+  <!-- Shoulders / T-shirt -->
+  <path
+    d="M78 760 C92 652 132 586 226 556 L262 544 C284 568 356 568 378 544 L414 556 C508 586 548 652 562 760 Z"
+    fill="url(#shirtGrad)"
+  />
+  <!-- Subtle collar trim -->
+  <path
+    d="M254 547 C286 584 354 584 386 547"
+    stroke="#2e2d2b"
+    stroke-width="6"
+    stroke-linecap="round"
+  />
+
+  <!-- Neck -->
+  <path
+    d="M262 440 L262 548 C286 570 354 570 378 548 L378 440 Z"
+    fill="url(#neckShadow)"
+  />
+
+  <!-- Ears -->
+  <ellipse cx="212" cy="332" rx="16" ry="34" fill="#1b1a18" />
+  <ellipse cx="428" cy="332" rx="16" ry="34" fill="#2c2a27" />
+
+  <!-- Head -->
+  <path
+    d="M214 282 C214 176 266 130 320 130 C374 130 426 176 426 282 C426 374 388 452 320 462 C252 452 214 374 214 282 Z"
+    fill="url(#headLight)"
+  />
+
+  <!-- Hair silhouette -->
+  <path
+    d="M210 278 C202 218 216 146 266 114 C296 95 352 94 386 118 C430 148 438 214 428 276 C418 230 398 196 364 188 C332 180 304 196 276 196 C244 196 222 232 210 278 Z"
+    fill="#101012"
+  />
+
+  <!-- Subtle rim highlight along right edge -->
+  <path
+    d="M366 116 C420 144 434 210 426 284 C424 352 398 416 352 448"
+    stroke="url(#rimWarm)"
+    stroke-width="2.5"
+    stroke-linecap="round"
+  />
+  <path
+    d="M416 558 C504 586 544 652 558 756"
+    stroke="url(#rimWarm)"
+    stroke-width="2"
+    stroke-linecap="round"
+  />
+</svg>
+
