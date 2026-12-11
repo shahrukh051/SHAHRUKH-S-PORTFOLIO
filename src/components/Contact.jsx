@@ -6,8 +6,7 @@ export default function Contact({ contact }) {
   const [status, setStatus] = useState({ type: 'idle', text: '', gmailUrl: '' });
 
   const recipientEmail = contact.recipientEmail || 'shahrukh4what@gmail.com';
-  const endpoint =
-    contact.formsubmitEndpoint || 'https://formsubmit.co/ajax/617c0be01cd81c7bb2706644affdbec3';
+  const web3formsKey = import.meta.env.VITE_WEB3FORMS_KEY || contact.web3formsKey || '';
 
   const handleChange = (event) => {
     const { name, value } = event.target;
@@ -28,31 +27,41 @@ export default function Contact({ contact }) {
       recipientEmail
     )}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 
+    if (!web3formsKey) {
+      window.open(gmailUrl, '_blank', 'noopener,noreferrer');
+      setStatus({
+        type: 'success',
+        text: 'Gmail opened with your message pre-filled!',
+        gmailUrl
+      });
+      setForm({ name: '', email: '', message: '' });
+      return;
+    }
+
     setStatus({ type: 'loading', text: 'Sending your message...', gmailUrl: '' });
 
     const controller = new AbortController();
-    const timeoutId = setTimeout(() => controller.abort(), 35000);
+    const timeoutId = setTimeout(() => controller.abort(), 15000);
 
     try {
-      const response = await fetch(endpoint, {
+      const formData = new FormData();
+      formData.append('access_key', web3formsKey);
+      formData.append('subject', subject);
+      formData.append('from_name', data.name);
+      formData.append('name', data.name);
+      formData.append('email', data.email);
+      formData.append('replyto', data.email);
+      formData.append('message', body);
+
+      const response = await fetch('https://api.web3forms.com/submit', {
         method: 'POST',
         signal: controller.signal,
-        headers: {
-          'Content-Type': 'application/json',
-          Accept: 'application/json'
-        },
-        body: JSON.stringify({
-          name: data.name,
-          email: data.email,
-          _subject: subject,
-          _template: 'table',
-          message: body
-        })
+        body: formData
       });
 
       const payload = await response.json().catch(() => ({}));
 
-      if (!response.ok || payload.success === false || payload.success === 'false') {
+      if (!response.ok || !payload.success) {
         setStatus({
           type: 'error',
           text: payload.message || 'Could not deliver automatically right now.',
@@ -70,14 +79,14 @@ export default function Contact({ contact }) {
 
       setStatus({
         type: 'success',
-        text: 'Message sent directly to Shahrukh! Check your inbox (and Spam/Promotions on first email).',
+        text: 'Message sent directly to Shahrukh! Thank you for reaching out.',
         gmailUrl: ''
       });
       setForm({ name: '', email: '', message: '' });
     } catch {
       setStatus({
         type: 'error',
-        text: 'Delivery timed out or was blocked.',
+        text: 'Network error or timeout while sending.',
         gmailUrl
       });
     } finally {
