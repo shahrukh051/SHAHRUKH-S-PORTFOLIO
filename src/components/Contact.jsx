@@ -46,12 +46,9 @@ export default function Contact({ contact }) {
     try {
       const formData = new FormData();
       formData.append('access_key', web3formsKey);
-      formData.append('subject', subject);
-      formData.append('from_name', data.name);
       formData.append('name', data.name);
       formData.append('email', data.email);
-      formData.append('replyto', data.email);
-      formData.append('message', body);
+      formData.append('message', data.message);
 
       const response = await fetch('https://api.web3forms.com/submit', {
         method: 'POST',
