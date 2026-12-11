@@ -1,8 +1,24 @@
 import { useState } from 'react';
 
+function buildAutomatedMessage({ name, email, message }) {
+  return [
+    'Hello Shahrukh,',
+    '',
+    'You received a new inquiry from your portfolio contact form:',
+    '',
+    `Name: ${name}`,
+    `Email: ${email}`,
+    '',
+    'Message:',
+    message
+  ].join('\n');
+}
+
 export default function Contact({ contact }) {
   const [form, setForm] = useState({ name: '', email: '', message: '' });
-  const [status, setStatus] = useState({ type: 'idle', text: '' });
+  const [status, setStatus] = useState({ type: 'idle', text: '', gmailFallbackUrl: '' });
+
+  const recipientEmail = contact.recipientEmail || 'shahrukh4what@gmail.com';
 
   const handleChange = (event) => {
     const { name, value } = event.target;
@@ -11,25 +27,82 @@ export default function Contact({ contact }) {
 
   const handleSubmit = async (event) => {
     event.preventDefault();
-    setStatus({ type: 'loading', text: 'Sending message...' });
+
+    const trimmedName = form.name.trim();
+    const trimmedEmail = form.email.trim();
+    const trimmedMessage = form.message.trim();
+
+    if (trimmedName.length < 2 || !trimmedEmail || trimmedMessage.length < 5) {
+      setStatus({
+        type: 'error',
+        text: 'Please fill in your name, email, and a message of at least 5 characters.',
+        gmailFallbackUrl: ''
+      });
+      return;
+    }
+
+    const subject = `Portfolio Inquiry from ${trimmedName}`;
+    const automatedBody = buildAutomatedMessage({
+      name: trimmedName,
+      email: trimmedEmail,
+      message: trimmedMessage
+    });
+    const gmailFallbackUrl = `https://mail.google.com/mail/?view=cm&to=${encodeURIComponent(
+      recipientEmail
+    )}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(automatedBody)}`;
+
+    setStatus({ type: 'loading', text: 'Sending your message...', gmailFallbackUrl: '' });
 
     try {
-      const response = await fetch('/api/contact', {
+      const response = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(recipientEmail)}`, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(form)
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json'
+        },
+        body: JSON.stringify({
+          name: trimmedName,
+          email: trimmedEmail,
+          _subject: subject,
+          _template: 'table',
+          message: automatedBody
+        })
       });
-      const payload = await response.json();
 
-      if (!response.ok) {
-        setStatus({ type: 'error', text: payload.error || 'Could not send message.' });
+      const payload = await response.json().catch(() => ({}));
+
+      if (!response.ok || payload.success === false || payload.success === 'false') {
+        setStatus({
+          type: 'error',
+          text: payload.message || 'Could not deliver automatically right now.',
+          gmailFallbackUrl
+        });
         return;
       }
 
-      setStatus({ type: 'success', text: payload.message || 'Message received!' });
+      // Best-effort local Node API log when running in dev/Node mode
+      fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name: trimmedName,
+          email: trimmedEmail,
+          message: trimmedMessage
+        })
+      }).catch(() => {});
+
+      setStatus({
+        type: 'success',
+        text: 'Message sent directly to Shahrukh! Thank you for reaching out.',
+        gmailFallbackUrl: ''
+      });
       setForm({ name: '', email: '', message: '' });
     } catch {
-      setStatus({ type: 'error', text: 'Unable to reach server right now. Try Email or LinkedIn below.' });
+      setStatus({
+        type: 'error',
+        text: 'Automatic delivery was blocked or offline.',
+        gmailFallbackUrl
+      });
     }
   };
 
@@ -83,7 +156,17 @@ export default function Contact({ contact }) {
           </button>
           {status.text && (
             <p className={`form-status form-status--${status.type}`} role="status">
-              {status.text}
+              {status.text}{' '}
+              {status.gmailFallbackUrl && (
+                <a
+                  href={status.gmailFallbackUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="form-fallback-link"
+                >
+                  Send via Gmail instead →
+                </a>
+              )}
             </p>
           )}
         </form>
@@ -104,4 +187,3 @@ export default function Contact({ contact }) {
     </section>
   );
 }
-

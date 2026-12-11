@@ -168,6 +168,7 @@ export const portfolioData = {
   contact: {
     heading: 'Get In Touch',
     subtitle: 'Jaipur, India — Interested in collaborating on AI/ML, 3D web, or full-stack builds? Send a message below.',
+    recipientEmail: 'shahrukh4what@gmail.com',
     links: [
       {
         label: 'Email',
