@@ -273,7 +273,6 @@ export default function Hero({ hero }) {
                 </dl>
 
                 <div className="pass-mini-figure" aria-hidden="true">
-                  <img src={hero.portraitSrc} alt="" />
                   <span>Full Build</span>
                 </div>
               </div>
