@@ -3,6 +3,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { portfolioData } from '../shared/portfolioData.js';
+import { validateContactPayload } from '../shared/contactHelper.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -33,26 +34,14 @@ app.get('/api/portfolio', (_req, res) => {
 });
 
 app.post('/api/contact', async (req, res) => {
-  const { name, email, message } = req.body ?? {};
-  const trimmedName = typeof name === 'string' ? name.trim() : '';
-  const trimmedEmail = typeof email === 'string' ? email.trim() : '';
-  const trimmedMessage = typeof message === 'string' ? message.trim() : '';
-
-  if (trimmedName.length < 2 || trimmedName.length > 100) {
-    return res.status(400).json({ error: 'Please enter a valid name (2-100 characters).' });
-  }
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmedEmail) || trimmedEmail.length > 160) {
-    return res.status(400).json({ error: 'Please enter a valid email address.' });
-  }
-  if (trimmedMessage.length < 5 || trimmedMessage.length > 2000) {
-    return res.status(400).json({ error: 'Please enter a message (5-2000 characters).' });
+  const { data, error } = validateContactPayload(req.body);
+  if (error) {
+    return res.status(400).json({ error });
   }
 
   const entry = {
     id: Date.now().toString(36),
-    name: trimmedName,
-    email: trimmedEmail,
-    message: trimmedMessage,
+    ...data,
     receivedAt: new Date().toISOString()
   };
 
@@ -71,12 +60,12 @@ app.post('/api/contact', async (req, res) => {
     await fs.writeFile(messagesFile, JSON.stringify(existing, null, 2), 'utf8');
   } catch (err) {
     console.error('Failed to persist contact message:', err);
-    return res.status(500).json({ error: 'Could not save your message. Please try again.' });
+    return res.status(500).json({ error: 'Could not save your message.' });
   }
 
   return res.status(201).json({
     ok: true,
-    message: 'Message received! Thank you for reaching out.'
+    message: 'Message received!'
   });
 });
 
@@ -94,4 +83,3 @@ if (process.env.NODE_ENV === 'production') {
 app.listen(PORT, () => {
   console.log(`Node/Express server listening on http://localhost:${PORT}`);
 });
-

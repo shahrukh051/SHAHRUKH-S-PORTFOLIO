@@ -1,24 +1,13 @@
 import { useState } from 'react';
-
-function buildAutomatedMessage({ name, email, message }) {
-  return [
-    'Hello Shahrukh,',
-    '',
-    'You received a new inquiry from your portfolio contact form:',
-    '',
-    `Name: ${name}`,
-    `Email: ${email}`,
-    '',
-    'Message:',
-    message
-  ].join('\n');
-}
+import { buildAutomatedEmail, validateContactPayload } from '../../shared/contactHelper.js';
 
 export default function Contact({ contact }) {
   const [form, setForm] = useState({ name: '', email: '', message: '' });
-  const [status, setStatus] = useState({ type: 'idle', text: '', gmailFallbackUrl: '' });
+  const [status, setStatus] = useState({ type: 'idle', text: '', gmailUrl: '' });
 
   const recipientEmail = contact.recipientEmail || 'shahrukh4what@gmail.com';
+  const endpoint =
+    contact.formsubmitEndpoint || 'https://formsubmit.co/ajax/617c0be01cd81c7bb2706644affdbec3';
 
   const handleChange = (event) => {
     const { name, value } = event.target;
@@ -28,44 +17,36 @@ export default function Contact({ contact }) {
   const handleSubmit = async (event) => {
     event.preventDefault();
 
-    const trimmedName = form.name.trim();
-    const trimmedEmail = form.email.trim();
-    const trimmedMessage = form.message.trim();
-
-    if (trimmedName.length < 2 || !trimmedEmail || trimmedMessage.length < 5) {
-      setStatus({
-        type: 'error',
-        text: 'Please fill in your name, email, and a message of at least 5 characters.',
-        gmailFallbackUrl: ''
-      });
+    const { data, error } = validateContactPayload(form);
+    if (error) {
+      setStatus({ type: 'error', text: error, gmailUrl: '' });
       return;
     }
 
-    const subject = `Portfolio Inquiry from ${trimmedName}`;
-    const automatedBody = buildAutomatedMessage({
-      name: trimmedName,
-      email: trimmedEmail,
-      message: trimmedMessage
-    });
-    const gmailFallbackUrl = `https://mail.google.com/mail/?view=cm&to=${encodeURIComponent(
+    const { subject, body } = buildAutomatedEmail(data);
+    const gmailUrl = `https://mail.google.com/mail/?view=cm&to=${encodeURIComponent(
       recipientEmail
-    )}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(automatedBody)}`;
+    )}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 
-    setStatus({ type: 'loading', text: 'Sending your message...', gmailFallbackUrl: '' });
+    setStatus({ type: 'loading', text: 'Sending your message...', gmailUrl: '' });
+
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), 35000);
 
     try {
-      const response = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(recipientEmail)}`, {
+      const response = await fetch(endpoint, {
         method: 'POST',
+        signal: controller.signal,
         headers: {
           'Content-Type': 'application/json',
           Accept: 'application/json'
         },
         body: JSON.stringify({
-          name: trimmedName,
-          email: trimmedEmail,
+          name: data.name,
+          email: data.email,
           _subject: subject,
           _template: 'table',
-          message: automatedBody
+          message: body
         })
       });
 
@@ -75,34 +56,32 @@ export default function Contact({ contact }) {
         setStatus({
           type: 'error',
           text: payload.message || 'Could not deliver automatically right now.',
-          gmailFallbackUrl
+          gmailUrl
         });
         return;
       }
 
-      // Best-effort local Node API log when running in dev/Node mode
+      // Best-effort local Node log when running in dev mode
       fetch('/api/contact', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          name: trimmedName,
-          email: trimmedEmail,
-          message: trimmedMessage
-        })
+        body: JSON.stringify(data)
       }).catch(() => {});
 
       setStatus({
         type: 'success',
-        text: 'Message sent directly to Shahrukh! Thank you for reaching out.',
-        gmailFallbackUrl: ''
+        text: 'Message sent directly to Shahrukh! Check your inbox (and Spam/Promotions on first email).',
+        gmailUrl: ''
       });
       setForm({ name: '', email: '', message: '' });
     } catch {
       setStatus({
         type: 'error',
-        text: 'Automatic delivery was blocked or offline.',
-        gmailFallbackUrl
+        text: 'Delivery timed out or was blocked.',
+        gmailUrl
       });
+    } finally {
+      clearTimeout(timeoutId);
     }
   };
 
@@ -157,9 +136,9 @@ export default function Contact({ contact }) {
           {status.text && (
             <p className={`form-status form-status--${status.type}`} role="status">
               {status.text}{' '}
-              {status.gmailFallbackUrl && (
+              {status.gmailUrl && (
                 <a
-                  href={status.gmailFallbackUrl}
+                  href={status.gmailUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="form-fallback-link"
