@@ -6,7 +6,7 @@ export const portfolioData = {
     monogram: 'SR',
     role: 'AI / ML · Full-Stack & 3D',
     name: 'Shahrukh',
-    season: "NIMS Univ. '29",
+    season: "NIMS University '29",
     styleCode: '01/26',
     typeLabel: 'Founder / Dev',
     bannerLabel: 'LOOK',
