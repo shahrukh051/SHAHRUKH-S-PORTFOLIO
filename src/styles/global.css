@@ -109,115 +109,670 @@ main {
     scroll-margin-top: 4.5rem;
 }
 
-/* Editorial Layered Hero Section */
-.hero {
+/* Pass Card Editorial Hero Section (Transparent over Three.js) */
+.hero-pass-section {
     position: relative;
-    height: 100vh;
-    min-height: 580px;
-    padding: 0;
+    min-height: 100vh;
+    padding: 4.5rem 2rem;
     overflow: hidden;
     scroll-margin-top: 0;
-}
-
-.hero-stage {
-    position: relative;
-    width: 100%;
-    height: 100%;
     display: flex;
     justify-content: center;
     align-items: center;
 }
 
-.hero-title {
+/* Perimeter Technical Stamps */
+.pass-perim {
     position: absolute;
-    left: 50%;
-    top: 50%;
-    transform: translate(-50%, -50%) scaleY(1.1);
-    font-family: 'Anton', 'Impact', 'Arial Narrow', sans-serif;
-    font-size: clamp(5rem, 22vw, 22rem);
-    font-weight: 400;
-    line-height: 0.86;
-    letter-spacing: 0.01em;
-    text-transform: uppercase;
-    white-space: nowrap;
-    user-select: none;
-}
-
-.hero-title--solid {
-    z-index: 1;
-    color: var(--cream);
-    text-shadow: 0 12px 45px rgba(0, 0, 0, 0.55);
-}
-
-.hero-portrait {
-    position: absolute;
-    bottom: 0;
-    left: 50%;
-    transform: translateX(-33%);
-    height: min(90vh, 860px);
-    width: auto;
-    max-width: 92vw;
-    object-fit: contain;
-    object-position: bottom center;
     z-index: 2;
-    pointer-events: none;
-    filter: drop-shadow(0 18px 45px rgba(0, 0, 0, 0.85));
-}
-
-.hero-title--outline {
-    z-index: 3;
-    color: transparent;
-    -webkit-text-stroke: 1.75px rgba(235, 224, 201, 0.95);
-    paint-order: stroke fill;
-    filter: drop-shadow(0 1px 4px rgba(0, 0, 0, 0.55));
-    pointer-events: none;
-}
-
-/* 4-Corner Editorial Framing */
-.hero-corner {
-    position: absolute;
-    z-index: 4;
-    font-size: 0.95rem;
-    font-weight: 400;
-    letter-spacing: 0.02em;
+    font-family: 'Courier Prime', monospace;
     color: var(--cream);
-    opacity: 0.88;
-    text-decoration: none;
-    transition: opacity 0.25s ease, color 0.25s ease, transform 0.25s ease;
+    opacity: 0.78;
 }
 
-.hero-corner--tl {
-    top: 2.25rem;
-    left: 3rem;
-    text-align: left;
+.pass-perim--vertical {
+    left: 1.5rem;
+    top: 2rem;
+    writing-mode: vertical-rl;
+    display: flex;
+    gap: 1.4rem;
+    font-size: 0.72rem;
+    letter-spacing: 0.14em;
+    opacity: 0.55;
 }
 
-.hero-corner--tr {
-    top: 2.15rem;
-    right: 3rem;
+.pass-perim--tl {
+    top: 1.85rem;
+    left: 4.25rem;
+    display: flex;
+    gap: 0.45rem;
+}
+
+.pass-icon-circle {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    border: 1px solid rgba(235, 224, 201, 0.45);
     display: inline-flex;
     align-items: center;
+    justify-content: center;
+    font-size: 0.56rem;
+    font-weight: 700;
+    color: var(--cream);
 }
 
-.hero-arrow:hover {
-    color: var(--accent);
+.pass-perim--tr {
+    top: 1.85rem;
+    right: 2.25rem;
+    text-align: right;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.pass-tr-title {
+    font-family: 'Anton', sans-serif;
+    font-size: 0.92rem;
+    letter-spacing: 0.1em;
+    color: #e85a2b;
+}
+
+.pass-tr-sub {
+    font-size: 0.62rem;
+    letter-spacing: 0.12em;
+    color: rgba(235, 224, 201, 0.62);
+}
+
+.pass-perim--bl {
+    bottom: 1.75rem;
+    left: 2.25rem;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    line-height: 0.95;
+}
+
+.pass-brand-mark {
+    font-family: 'Anton', sans-serif;
+    font-size: 2.4rem;
+    font-style: italic;
+    letter-spacing: 0.02em;
+    color: var(--cream);
+}
+
+.pass-brand-sub {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.65rem;
+    font-weight: 600;
+    letter-spacing: 0.22em;
+    color: #e85a2b;
+}
+
+.pass-perim--br {
+    bottom: 1.75rem;
+    right: 2.25rem;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.35rem;
+    text-decoration: none;
+    transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.pass-perim--br:hover {
     opacity: 1;
-    transform: translateX(5px);
+    transform: translateY(-2px);
 }
 
-.hero-corner--bl {
-    bottom: 2.25rem;
-    left: 3rem;
+.pass-br-badge,
+.pass-br-index {
+    font-size: 0.72rem;
+    padding: 0.18rem 0.45rem;
+    border: 1px solid rgba(235, 224, 201, 0.5);
+    color: var(--cream);
 }
 
-.hero-corner--br {
-    bottom: 2.25rem;
-    right: 3rem;
+.pass-br-badge {
+    border-color: #e85a2b;
+    color: #e85a2b;
+    font-weight: 700;
 }
 
-a.hero-corner:hover {
-    opacity: 1;
-    color: var(--accent);
+/* Diagram Container + Callouts */
+.pass-diagram {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 7.5rem 11.5rem;
+    max-width: 1120px;
+    width: 100%;
+}
+
+.callout {
+    position: absolute;
+    z-index: 3;
+    display: flex;
+    align-items: center;
+    gap: 0;
+    font-family: 'Courier Prime', monospace;
+    font-size: 0.72rem;
+    color: var(--cream);
+    text-decoration: none;
+}
+
+.callout-box,
+.callout-symbols-box,
+.callout-barcode-box {
+    border: 1px solid rgba(235, 224, 201, 0.48);
+    background: rgba(21, 21, 21, 0.72);
+    backdrop-filter: blur(6px);
+    padding: 0.35rem 0.65rem;
+    line-height: 1.3;
+    text-align: left;
+    white-space: nowrap;
+}
+
+.callout-label,
+.callout-micro {
+    font-size: 0.65rem;
+    color: rgba(235, 224, 201, 0.72);
+    margin-top: 0.25rem;
+}
+
+.callout-line {
+    display: block;
+    background: rgba(235, 224, 201, 0.55);
+    position: relative;
+}
+
+.callout-line::after {
+    content: '';
+    position: absolute;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: #e85a2b;
+}
+
+.callout-line--down {
+    width: 1px;
+    height: 48px;
+    margin-top: 4px;
+}
+
+.callout-line--down::after {
+    bottom: -2px;
+    left: -2px;
+}
+
+.callout-line--up {
+    width: 1px;
+    height: 44px;
+    margin-bottom: 4px;
+}
+
+.callout-line--up::after {
+    top: -2px;
+    left: -2px;
+}
+
+.callout-line--right {
+    width: 58px;
+    height: 1px;
+}
+
+.callout-line--right::after {
+    right: -2px;
+    top: -2px;
+}
+
+.callout-line--left {
+    width: 58px;
+    height: 1px;
+}
+
+.callout-line--left::after {
+    left: -2px;
+    top: -2px;
+}
+
+.callout-line--diag-bl {
+    width: 56px;
+    height: 1px;
+    transform: rotate(-42deg);
+    transform-origin: right center;
+}
+
+.callout-line--diag-bl::after {
+    left: -2px;
+    top: -2px;
+}
+
+.callout-line--diag-tr {
+    width: 54px;
+    height: 1px;
+    transform: rotate(-48deg);
+    transform-origin: left center;
+    margin-left: auto;
+    margin-bottom: 8px;
+}
+
+.callout-line--diag-tr::after {
+    right: -2px;
+    top: -2px;
+}
+
+.callout-line--diag-tl {
+    width: 54px;
+    height: 1px;
+    transform: rotate(48deg);
+    transform-origin: left center;
+    margin-bottom: 10px;
+}
+
+.callout-line--diag-tl::after {
+    left: -2px;
+    top: -2px;
+}
+
+/* Specific Callout Positions */
+.callout--a {
+    top: -0.5rem;
+    left: 20%;
+    flex-direction: column;
+}
+
+.callout-thumb {
+    width: 68px;
+    height: 78px;
+    border: 1px solid rgba(235, 224, 201, 0.5);
+    background: #1c1b19;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+}
+
+.callout-thumb img {
+    height: 92%;
+    width: auto;
+    object-fit: contain;
+}
+
+.callout--b {
+    top: 1.5rem;
+    left: 50%;
+    transform: translateX(-50%);
+    flex-direction: column;
+}
+
+.callout--c {
+    top: 0.75rem;
+    right: 13%;
+    flex-direction: column;
+    align-items: flex-end;
+}
+
+.callout-seal-outer {
+    width: 68px;
+    height: 68px;
+    color: var(--cream);
+}
+
+.callout--i {
+    left: 0;
+    top: 56%;
+    transform: translateY(-50%);
+}
+
+.callout--d {
+    right: 0;
+    top: 40%;
+    transform: translateY(-50%);
+}
+
+.callout--e {
+    right: 1.25rem;
+    top: 63%;
+    transform: translateY(-50%);
+}
+
+.callout--h {
+    bottom: 0;
+    left: 8%;
+    flex-direction: column;
+    align-items: flex-start;
+    transition: transform 0.2s ease;
+}
+
+.callout--h:hover {
+    transform: translateY(-3px);
+}
+
+.callout-barcode-box {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    background: #e6dfd1;
+    border-color: #e85a2b;
+    padding: 0.35rem 0.5rem;
+}
+
+.callout--g {
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    flex-direction: column;
+}
+
+.callout-symbols-box {
+    display: inline-flex;
+    gap: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    padding: 0.42rem 0.9rem;
+}
+
+.callout--f {
+    bottom: 0.5rem;
+    right: 6%;
+    flex-direction: column;
+    align-items: flex-end;
+    transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.callout--f:hover {
+    color: #e85a2b;
+    transform: translateY(-3px);
+}
+
+/* Central Interactive 3D Pass Card */
+.pass-card-perspective {
+    perspective: 1400px;
+    z-index: 4;
+}
+
+.pass-card {
+    position: relative;
+    width: min(86vw, 660px);
+    min-height: 410px;
+    display: grid;
+    grid-template-columns: 235px 1px 1fr;
+    gap: 1.5rem;
+    padding: 1.6rem 1.75rem;
+    border-radius: 18px;
+    background:
+        radial-gradient(circle at 18% 15%, rgba(255, 255, 255, 0.55) 0%, transparent 45%),
+        linear-gradient(145deg, #eae3d5 0%, #ded5c3 58%, #d4cab6 100%);
+    color: #181614;
+    font-family: 'Courier Prime', monospace;
+    text-align: left;
+    box-shadow:
+        0 34px 80px rgba(0, 0, 0, 0.78),
+        0 0 0 1px rgba(255, 255, 255, 0.45),
+        inset 0 2px 6px rgba(255, 255, 255, 0.55);
+    transform-style: preserve-3d;
+    transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+    overflow: hidden;
+}
+
+.pass-card-sheen {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(
+        circle at var(--gx, 50%) var(--gy, 35%),
+        rgba(255, 255, 255, 0.34) 0%,
+        transparent 58%
+    );
+    mix-blend-mode: overlay;
+}
+
+.pass-card-left {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 0.7rem;
+}
+
+.pass-portrait-frame {
+    position: relative;
+    height: 255px;
+    border-radius: 6px;
+    background: radial-gradient(circle at 60% 35%, #2c2924 0%, #171614 100%);
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    box-shadow: inset 0 0 18px rgba(0, 0, 0, 0.55);
+}
+
+.pass-portrait-side {
+    position: absolute;
+    top: 10px;
+    left: 7px;
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    font-size: 0.62rem;
+    letter-spacing: 0.1em;
+    color: rgba(235, 224, 201, 0.65);
+    z-index: 2;
+}
+
+.pass-portrait-img {
+    height: 94%;
+    width: auto;
+    object-fit: contain;
+    object-position: bottom center;
+    transform: translateX(6%);
+}
+
+.pass-orange-strip {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.28rem 0.65rem;
+    background: #e85a2b;
+    color: #181614;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    font-size: 0.95rem;
+    border-radius: 3px;
+}
+
+.pass-strip-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    border: 1.5px solid #181614;
+    font-size: 0.72rem;
+}
+
+.pass-codes-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+}
+
+.pass-barcode-svg {
+    height: 32px;
+    width: 148px;
+}
+
+.pass-qr-svg {
+    height: 32px;
+    width: 32px;
+    flex-shrink: 0;
+}
+
+.pass-card-divider {
+    width: 1px;
+    border-left: 1.5px dashed rgba(24, 22, 20, 0.42);
+    margin: 0.25rem 0;
+}
+
+.pass-card-right {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 0.75rem;
+}
+
+.pass-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 0.75rem;
+}
+
+.pass-card-title {
+    font-family: 'Courier Prime', monospace;
+    font-size: 1.75rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    line-height: 1;
+    color: #181614;
+}
+
+.pass-card-code {
+    margin-top: 0.25rem;
+    font-size: 0.56rem;
+    letter-spacing: 0.08em;
+    color: rgba(24, 22, 20, 0.72);
+}
+
+.pass-card-seal {
+    width: 58px;
+    height: 58px;
+    flex-shrink: 0;
+    color: #181614;
+}
+
+.pass-seal-svg {
+    width: 100%;
+    height: 100%;
+}
+
+.pass-card-body {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 0.75rem;
+}
+
+.pass-spec-table {
+    display: flex;
+    flex-direction: column;
+    gap: 0.72rem;
+    flex: 1;
+}
+
+.pass-spec-row {
+    display: grid;
+    grid-template-columns: 62px 1fr;
+    gap: 0.5rem;
+    font-size: 0.85rem;
+    line-height: 1.3;
+}
+
+.pass-spec-row dt {
+    font-weight: 700;
+    color: #181614;
+}
+
+.pass-spec-row dd {
+    color: #2b2723;
+}
+
+.pass-mini-figure {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.25rem;
+    width: 64px;
+    flex-shrink: 0;
+}
+
+.pass-mini-figure img {
+    width: 58px;
+    height: 82px;
+    object-fit: cover;
+    object-position: top center;
+    filter: contrast(1.25) grayscale(0.2);
+    border-radius: 4px;
+    opacity: 0.88;
+}
+
+.pass-mini-figure span {
+    font-size: 0.52rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: rgba(24, 22, 20, 0.62);
+}
+
+.pass-card-footer {
+    border-top: 1px solid rgba(24, 22, 20, 0.16);
+    padding-top: 0.65rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.pass-signature-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+}
+
+.pass-signature {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-style: italic;
+    font-size: 1.35rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    color: #181614;
+}
+
+.pass-sign-code {
+    font-size: 0.66rem;
+    color: rgba(24, 22, 20, 0.65);
+}
+
+.pass-footer-marks {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.65rem;
+    font-weight: 700;
+}
+
+.pass-orange-square {
+    width: 14px;
+    height: 14px;
+    background: #e85a2b;
+    display: inline-block;
+}
+
+.pass-mark-bold {
+    font-family: 'Anton', sans-serif;
+    font-size: 0.95rem;
+    letter-spacing: 0.04em;
+}
+
+.pass-mark-pill {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    border: 1px solid #181614;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.52rem;
 }
 
 /* Editorial 3-Column About Section (Transparent over Three.js) */
@@ -229,45 +784,45 @@ a.hero-corner:hover {
 .about-grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: clamp(2.5rem, 4.5vw, 4.5rem);
-    max-width: 1240px;
+    column-gap: clamp(2.5rem, 4.5vw, 4.75rem);
+    row-gap: 2.75rem;
+    max-width: 1180px;
     width: 100%;
     text-align: left;
     align-items: start;
 }
 
-.about-col {
-    display: flex;
-    flex-direction: column;
-    gap: 2.75rem;
+.about-row-two {
+    border-top: 1px solid rgba(235, 224, 201, 0.12);
+    padding-top: 2rem;
 }
 
 .about-heading {
     font-family: 'Anton', 'Impact', 'Arial Narrow', sans-serif;
-    font-size: clamp(1.65rem, 2.4vw, 2.15rem);
+    font-size: clamp(1.7rem, 2.3vw, 2.15rem);
     font-weight: 400;
     letter-spacing: 0.03em;
     text-transform: uppercase;
     color: var(--cream);
-    margin-bottom: 1.1rem;
+    margin-bottom: 1.05rem;
     line-height: 1.05;
 }
 
 .about-body,
 .about-inline-list {
-    font-size: 1.02rem;
-    line-height: 1.7;
+    font-size: 0.98rem;
+    line-height: 1.72;
     color: rgba(245, 245, 245, 0.86);
 }
 
 .about-list {
     list-style: disc;
-    padding-left: 1.2rem;
+    padding-left: 1.15rem;
     display: flex;
     flex-direction: column;
-    gap: 0.5rem;
-    font-size: 1rem;
-    line-height: 1.55;
+    gap: 0.52rem;
+    font-size: 0.96rem;
+    line-height: 1.5;
     color: rgba(245, 245, 245, 0.88);
 }
 
@@ -283,18 +838,18 @@ a.hero-corner:hover {
 .about-tools {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.55rem;
+    gap: 0.5rem;
 }
 
 .about-tool-pill {
     display: inline-flex;
     align-items: center;
-    padding: 0.4rem 0.85rem;
+    padding: 0.38rem 0.82rem;
     border-radius: 7px;
-    border: 1px solid rgba(235, 224, 201, 0.45);
-    background: rgba(21, 21, 21, 0.35);
+    border: 1px solid rgba(235, 224, 201, 0.42);
+    background: rgba(21, 21, 21, 0.38);
     color: var(--cream);
-    font-size: 0.92rem;
+    font-size: 0.88rem;
     font-weight: 500;
     letter-spacing: 0.01em;
     transition: border-color 0.2s ease, transform 0.2s ease, background 0.2s ease;
@@ -587,8 +1142,8 @@ a.hero-corner:hover {
     justify-content: center;
     align-items: center;
     flex-wrap: wrap;
-    gap: clamp(2.5rem, 5vw, 4.5rem);
-    max-width: 1220px;
+    gap: clamp(1.5rem, 3vw, 2.75rem);
+    max-width: 1280px;
     width: 100%;
     perspective: 1600px;
 }
@@ -597,13 +1152,13 @@ a.hero-corner:hover {
     display: flex;
     justify-content: center;
     align-items: center;
-    padding: 1.5rem 1rem;
+    padding: 1.25rem 0.65rem;
 }
 
 /* Frosted Translucent Poly Dossier */
 .dossier {
-    --dossier-w: 256px;
-    --dossier-h: 342px;
+    --dossier-w: 240px;
+    --dossier-h: 320px;
     --frost-a: rgba(102, 168, 186, 0.36);
     --frost-b: rgba(13, 35, 44, 0.56);
     --frost-edge: rgba(190, 232, 242, 0.45);
@@ -1095,6 +1650,17 @@ a.hero-corner:hover {
 }
 
 /* Responsive */
+@media (max-width: 1060px) {
+    .callout,
+    .pass-perim--vertical {
+        display: none;
+    }
+
+    .pass-diagram {
+        padding: 3.5rem 0;
+    }
+}
+
 @media (max-width: 768px) {
     nav {
         padding: 1rem 1.25rem;
@@ -1104,36 +1670,44 @@ a.hero-corner:hover {
         gap: 1rem;
     }
 
-    .hero-corner {
-        font-size: 0.8rem;
+    .hero-pass-section {
+        padding: 5rem 1rem;
     }
 
-    .hero-corner--tl,
-    .hero-corner--bl {
+    .pass-perim--tl {
         left: 1.25rem;
     }
 
-    .hero-corner--tr,
-    .hero-corner--br {
+    .pass-perim--tr {
         right: 1.25rem;
     }
 
-    .hero-corner--tl,
-    .hero-corner--tr {
-        top: 1.25rem;
-    }
-
-    .hero-corner--bl,
-    .hero-corner--br {
+    .pass-perim--bl {
+        left: 1.25rem;
         bottom: 1.25rem;
     }
 
-    .hero-portrait {
-        height: min(68vh, 520px);
+    .pass-perim--br {
+        right: 1.25rem;
+        bottom: 1.25rem;
     }
 
-    .hero-title--outline {
-        -webkit-text-stroke-width: 1px;
+    .pass-card {
+        grid-template-columns: 1fr;
+        width: min(92vw, 420px);
+        min-height: auto;
+        padding: 1.35rem;
+    }
+
+    .pass-card-divider {
+        width: 100%;
+        height: 1px;
+        border-left: none;
+        border-top: 1.5px dashed rgba(24, 22, 20, 0.42);
+    }
+
+    .pass-portrait-frame {
+        height: 210px;
     }
 
     .content-box {
@@ -1146,12 +1720,20 @@ a.hero-corner:hover {
 
     .about-grid {
         grid-template-columns: 1fr;
-        gap: 2.25rem;
-    }
-
-    .about-col {
         gap: 2rem;
     }
+
+    .about-row-two {
+        border-top: none;
+        padding-top: 0;
+    }
+
+    .about-block--bio { order: 1; }
+    .about-block--edu { order: 2; }
+    .about-block--exp { order: 3; }
+    .about-block--certs { order: 4; }
+    .about-block--skills { order: 5; }
+    .about-block--tools { order: 6; }
 
     .contact-form-row {
         grid-template-columns: 1fr;
@@ -1236,7 +1818,10 @@ a.hero-corner:hover {
     }
 
     nav,
-    .hero-corner,
+    .pass-card,
+    .pass-perim--br,
+    .callout--h,
+    .callout--f,
     .service-paper,
     .dossier,
     .modal-btn,
