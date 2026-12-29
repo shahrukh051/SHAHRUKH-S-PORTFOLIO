@@ -132,7 +132,7 @@ export const portfolioData = {
       spineColor: '#9f3b3b',
       accentColor: '#d96b6b',
       theme: 'crimson',
-      url: 'https://appdistribution.firebase.dev/i/8e534d74eee97b2b'
+      url: 'https://appdistribution.firebase.dev/i/f1725a2376eb4970'
     },
     {
       id: 'husk-and-co',

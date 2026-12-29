@@ -88,7 +88,7 @@ export default function Projects({ projects }) {
                       rel="noopener noreferrer"
                       className="modal-btn modal-btn--primary"
                     >
-                      Open Project
+                      {selectedProject.id === 'resqroute' ? 'Download Android APK' : 'Open Project'}
                     </a>
                     <button
                       type="button"
