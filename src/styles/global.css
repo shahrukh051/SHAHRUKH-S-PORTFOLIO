@@ -529,6 +529,16 @@ main {
     mix-blend-mode: overlay;
 }
 
+@media (hover: none), (pointer: coarse) {
+    .pass-card {
+        transition: none;
+    }
+
+    .pass-card-sheen {
+        display: none;
+    }
+}
+
 .pass-card-left {
     display: flex;
     flex-direction: column;
@@ -1824,6 +1834,14 @@ main {
     .contact-links a,
     .cta-button {
         transition: none;
+    }
+
+    .pass-card {
+        transform: none !important;
+    }
+
+    .pass-card-sheen {
+        display: none;
     }
 
     .service-paper,
